@@ -1,0 +1,21 @@
+# 촬영/수집 이미지 (용량 큼 — 깃에 넣지 않음)
+captures/
+dataset/
+*.jpg
+*.jpeg
+*.png
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 설정 비밀값 (텔레그램 토큰 등)
+secrets.yaml
+.env
+
+# 모델 파일
+*.hef
+*.onnx
+*.pt
