@@ -13,8 +13,8 @@
 
 ## 단계 (Phase)
 - **Phase 0** — 카메라 캡처 검증 (`capture.py`, `docs/phase0-camera.md`)
-- **Phase 0.5** — 촬영 타이밍 & 조명 검증 ← *지금 여기* (`capture_burst.py`, `docs/phase0_5-timing-lighting.md`)
-- **Phase 1** — 데이터 수집 도구 (`data_collector.py`)
+- **Phase 0.5** — 촬영 타이밍 & 조명 검증 (`capture_burst.py`, `docs/phase0_5-timing-lighting.md`)
+- **Phase 1** — 데이터 수집 도구 ← *지금 여기* (`data_collector.py`, `docs/phase1-data.md`)
 - **Phase 2** — 규칙기반(OpenCV) 검출 (`detector/`)
 - **Phase 3** — 대시보드 + 하드웨어/텔레그램 알림 (`dashboard/`, `notifier/`)
 - **Phase 4** — Hailo-8 NPU 딥러닝 검출
@@ -26,6 +26,7 @@
 factory-inspector/
 ├── capture.py          # Phase 0: 카메라 캡처(정지 1장)
 ├── capture_burst.py    # Phase 0.5: 멈춤 순간 자동 포착
+├── data_collector.py   # Phase 1: 데이터셋 수집/라벨링
 ├── docs/               # 단계별 학습 문서
 ├── detector/           # 검출 엔진 (rule_based, hailo_dnn)
 ├── notifier/           # 알림 (hardware, app)
@@ -53,7 +54,7 @@ python3 capture.py              # 사진 1장 촬영 → captures/
 ```
 자세한 설명은 `docs/phase0-camera.md` 참고.
 
-## Phase 0.5 실행 (Pi5에서) — 지금 단계
+## Phase 0.5 실행 (Pi5에서)
 와이어가 실제로 도는 상태에서 실행한다.
 ```bash
 python3 capture_burst.py --save-all --seconds 10               # ① 진단: 흐림 정도 확인
@@ -61,3 +62,13 @@ python3 capture_burst.py --save-all --seconds 10 --exposure 2000  # ② 노출 �
 python3 capture_burst.py --seconds 30 --exposure 2000          # ③ 멈춤 순간만 자동 저장
 ```
 자세한 설명은 `docs/phase0_5-timing-lighting.md` 참고.
+
+## Phase 1 실행 (Pi5에서) — 지금 단계
+Phase 0.5에서 찾은 노출값을 그대로 사용한다.
+```bash
+sudo apt install -y python3-opencv                      # 라벨링 화면 표시용
+
+python3 data_collector.py collect --exposure 2000       # ① 수집 → dataset/_inbox/
+python3 data_collector.py label                         # ② 라벨링 (n=정상 d=불량 s=건너뜀 q=종료)
+```
+결과: `dataset/normal/`, `dataset/defect/`. 자세한 설명은 `docs/phase1-data.md` 참고.
