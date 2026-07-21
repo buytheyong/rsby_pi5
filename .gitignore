@@ -1,5 +1,6 @@
 # 촬영/수집 이미지 (용량 큼 — 깃에 넣지 않음)
 captures/
+burst_captures/
 dataset/
 *.jpg
 *.jpeg
